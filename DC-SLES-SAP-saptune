@@ -1,0 +1,9 @@
+MAIN="book_solution_based.xml"
+ROOTID="article-saptune"
+
+PROFOS="sles"
+PROFCONDITION="noquick;suse-product"
+
+STYLEROOT="/usr/share/xml/docbook/stylesheet/suse2022-ns"
+FALLBACK_STYLEROOT="/usr/share/xml/docbook/stylesheet/suse-ns"
+XSLTPARAM="--param generate.revhistory=0"
