@@ -19,7 +19,7 @@
     <meta name="social-descr" its:translate="yes">Tune SLES for SAP workloads with saptune</meta><date>
 <?dbtimestamp format="B d, Y"?></date>
     <revhistory xml:id="rh-article-saptune">
-      <revision><date>2026-12-07</date>
+      <revision><date>2026-12-08</date>
         <revdescription>
           <para/>
         </revdescription>
@@ -66,9 +66,11 @@
 
     <para>
       To tune the system after a reboot, enable and start the <literal>saptune</literal> service
-      after installation. In most cases, starting the <literal>saptune</literal> service fails,
-      because <literal>sapconf</literal> already tunes the system. To solve the problem, run the
-      following command:
+      after installation:
+    </para>
+<screen>&prompt.root;<command>saptune service enablestart</command></screen>
+    <para>
+      If <literal>sapconf</literal> already tunes the system, starting the <literal>saptune</literal> service fails. To solve the problem, run the following command:
     </para>
 
 <screen>&prompt.root;<command>saptune service takeover</command></screen>
@@ -116,7 +118,7 @@
 
     <important>
       <para>
-        Do not edit the <filename>/etc/sysconfig/saptune</filename> directly, and use
+        Do not edit <filename>/etc/sysconfig/saptune</filename> directly. Use
         <command>saptune configure</command> instead.
       </para>
     </important>
@@ -175,9 +177,9 @@
       <listitem>
         <para>
           SAP-ASE Solution for running an &ase; database. Note that the SAP-ASE Solution and the
-          associated &sapnote;s 1805750 and 1680803 are deprecated and removed from &saptune; 3.2
-          on &slea; 16. The default settings are sufficient for ASE, so no additional tuning is
-          required.
+          associated &sapnote;s 1805750 and 1680803 are deprecated with &saptune; 3.2 and removed
+          in &productnameshort; 16. The default settings are sufficient for ASE, so no additional
+          tuning is required.
         </para>
       </listitem>
       <listitem>
@@ -279,15 +281,15 @@
         parameter belongs to.
       </para>
       <para>
-        To change or set the parameter value, change or add the value of the parameter. To disable
+        You can change or add the value of the parameter. To disable
         a parameter, remove the value, but leave the parameter and the <literal>=</literal>
-        character. &saptune; lists the parameter, but it does not change it or check it for the
+        character. &saptune; lists parameters, but it does not change or check them for the
         compliance status. For more information, refer to the <literal>saptune-note(5)</literal>
         man page.
       </para>
       <para>
         This creates a <filename>/etc/saptune/override/<replaceable>NOTE</replaceable></filename>
-        file. It is possible to create the file elsewhere and place it in
+        file. You can create the file elsewhere and place it in
         <filename>/etc/saptune/override/</filename>.
       </para>
       <para>
@@ -296,8 +298,9 @@
       </para>
       <para>
         When you are done customizing a Note, restart the <literal>saptune</literal> service to
-        apply the changes.
+        apply the changes:
       </para>
+<screen>&prompt.root;<command>saptune service restart</command></screen>
       <para>
         Below is an example of an override file for &sapnote; 2382421:
       </para>
@@ -391,7 +394,7 @@ net.ipv4.tcp_syn_retries = 16</screen>
       </para>
 <screen>&prompt.root;<command>saptune note delete test</command>
 Note to delete is a customer/vendor specific Note.
-Do you really want to delete this Note (test2)? [y/n]: y</screen>
+Do you really want to delete this Note (test)? [y/n]: y</screen>
       <para>
         The note may not be applied at the time. Keep in mind the following:
       </para>
@@ -442,7 +445,7 @@ Do you really want to rename this Note (test) to the new name 'test2'? [y/n]: y<
         <listitem>
           <para>
             If the Note is already applied, the command is terminated with the information that the
-            Note first needs to be reverted before it can be deleted.
+            Note first needs to be reverted before it can be renamed.
           </para>
         </listitem>
       </itemizedlist>
@@ -473,16 +476,15 @@ Do you really want to rename this Note (test) to the new name 'test2'? [y/n]: y<
       <para>
         To show each parameter of a Note, use the following command:
       </para>
-<screen>&prompt.root;<command>saptune note simulate</command></screen>
+<screen>&prompt.root;<command>saptune note simulate <replaceable>NOTE</replaceable></command></screen>
       <para>
         The command lists the current system value and the expected values (default and override).
       </para>
       <note>
         <title>Deprecation notice</title>
         <para>
-          The <command>simulate</command> command is deprecated since version 3.1 &sles4sap; prior
-          to version 16, and it is removed in all &saptune; versions in &sles4sap; 16 as well as
-          &slea; 16.
+          The <command>simulate</command> command is deprecated since 3.1, and it is removed in all
+          &saptune; versions in &sles4sap; 16.
         </para>
       </note>
     </sect2>
@@ -541,7 +543,7 @@ Do you really want to rename this Note (test) to the new name 'test2'? [y/n]: y<
         The command opens the default editor (defined in the environment variable
         <literal>EDITOR</literal>) with a copy of the Solution configuration. Change the Note list
         for the architecture to your liking. For more information, refer to the
-        <literal>saptune-note(5)</literal> man page.
+        <literal>saptune-solution(5)</literal> man page.
       </para>
       <para>
         This creates an override file
@@ -726,14 +728,6 @@ Do you really want to rename this Solution 'myHANA' to the new name 'myHANA2'? [
       </para>
     </sect2>
 
-    <sect2 xml:id="sec-saptune-edit-custom-solution">
-      <title>Editing a custom &sapsol;</title>
-      <para>
-        To edit a custom &sapsol;, run:
-      </para>
-<screen>&prompt.root;<command>saptune solution edit <replaceable>SOLUTION</replaceable></command></screen>
-    </sect2>
-
     <sect2 xml:id="sec-saptune-list-solution">
       <title>Listing an enabled/applied &sapsol;</title>
       <para>
@@ -862,7 +856,7 @@ class="service">saptune.service</systemitem>.
     </note>
 
     <para>
-      The <command>saptune note verify</command> command prints a table with all applied Notes,
+      The <command>saptune note verify</command> command prints a table with all enabled Notes,
       including the following:
     </para>
 
@@ -1110,7 +1104,7 @@ class="service">saptune.service</systemitem>.
       To release an &sapnote; or an &sapsol; from the staging area, use the command as follows:
     </para>
 
-<screen>&prompt.root;<command>saptune staging [--force|--dry-run] [NOTE..|SOLUTION...|all]</command></screen>
+<screen>&prompt.root;<command>saptune staging release [--force|--dry-run] [NOTE..|SOLUTION...|all]</command></screen>
 
     <para>
       The command presents an analysis (see <command>saptune staging analysis</command>) and
