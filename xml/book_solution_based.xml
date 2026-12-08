@@ -32,7 +32,7 @@ HINT (toms) 2020-06-05:
     <xi:include href="common_copyright_gfdl.xml"/>
   <revhistory>
    <revision>
-     <date>2025-04-07</date>
+     <date>2026-12-07</date>
      <revdescription>
        <para/>
      </revdescription>
@@ -42,6 +42,7 @@ HINT (toms) 2020-06-05:
 
   <xi:include href="article_sap_automation.xml"/>
   <xi:include href="article_sap_monitoring.xml"/>
+  <xi:include href="article_sap_saptune.xml"/>
 
   <xi:include href="common_legal.xml"/>
 </book>
