@@ -334,7 +334,7 @@
     The system tuning application <command>saptune</command> allows you to perform an automatic and comprehensive tuning of your system based on &sap; recommendations.
    </para>
    <para>
-    For more information, see <xref linkend="cha-tune"/>.
+    For more information, see <link xlink:href="https://documentation.suse.com/sles-sap/15-SP7/html/SLES-SAP-saptune/index.html"/>.
    </para>
   </sect3>
 <!-- commenting out; may be restored if necessary. There will be a release note
